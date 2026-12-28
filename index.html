@@ -1,50 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Story ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px 15px;
+ text-align:center;color:#fff0f4;
+ font-family:Georgia,serif;
+ background:radial-gradient(circle at top,#76213e,#280914 65%,#100309);
+}
+h1{font-size:36px;color:#ffc2d4;margin:30px 0 10px}
+.subtitle{letter-spacing:4px;color:#f7b4c9}
+.date{font-size:24px;color:#ffd1df;margin:22px}
+.photo{
+ width:100%;max-width:350px;height:400px;
+ object-fit:cover;border-radius:22px;
+ border:2px solid #eeb0c5;
+ box-shadow:0 0 30px #d45b83;
+ transition:opacity .5s;
+}
+.message{
+ max-width:480px;margin:25px auto;
+ font-size:20px;line-height:2;
+}
+.counter{color:#ffc5d6;font-size:17px;line-height:2}
+button{
+ background:#b43c65;color:white;border:1px solid #edacc2;
+ border-radius:30px;padding:14px 25px;
+ font-size:16px;margin:12px;cursor:pointer;
+}
+.heart{font-size:25px;margin:15px}
+footer{margin:40px 0;color:#e9a8be}
+</style>
+</head>
+<body>
+
+<div class="heart">💗 💋 💗</div>
+<div class="subtitle">A LITTLE SURPRISE FOR YOU</div>
+<h1>Hey, Aboudy ❤️</h1>
+
+<div class="date">04 • 06 • 2025</div>
+
+<p class="message">
+عرفتك في 2025، وضرك رانا داخلين لـ 2027 مع بعض يا راجلي العزيز ❤️
+<br>
+حكايتنا بدات نهار 4 جوان، ونتمنى كل عام نزيدو نصنعو ذكريات حلوة.
+</p>
+
+<img class="photo" id="photo"
+src="Messenger_creation_C6590994-0638-4371-8F93-ED25864BAE0A.jpeg"
+alt="Our memories">
+
+<p class="counter" id="counter"></p>
+
+<div class="heart">💋 ❤️ 💋</div>
+
+<p class="message">
+Happy New Year 2027!
+<br>
+To more beautiful memories together.
+<br>
+You are a special part of my story. ❤️
+</p>
+
+<button onclick="music()" id="musicButton">♫ Play our music</button>
+
+<footer>Forever a beautiful memory · 2027 ❤️</footer>
+
+<script>
+const photos=[
+"Messenger_creation_C6590994-0638-4371-8F93-ED25864BAE0A.jpeg",
+"Messenger_creation_B39624D1-8C50-4B09-92C2-B1218CB44555.jpeg",
+"Messenger_creation_AE9084AB-4752-49F9-A2C6-B5AD7AF200E7.jpeg"
+];
+
+let current=0;
+setInterval(()=>{
+ current=(current+1)%photos.length;
+ const photo=document.getElementById("photo");
+ photo.style.opacity=0;
+ setTimeout(()=>{
+  photo.src=photos[current];
+  photo.style.opacity=1;
+ },400);
+},4000);
+
+function updateCounter(){
+ const start=new Date("2025-06-04T00:00:00");
+ const days=Math.floor((Date.now()-start.getTime())/86400000);
+ document.getElementById("counter").textContent=
+ "Our story has been growing for "+days+" days ❤️";
+}
+updateCounter();
+setInterval(updateCounter,60000);
+
 let audioCtx;
 let musicTimer;
-let musicPlaying = false;
+let playing=false;
+let note=0;
 
 function music(){
- if(musicPlaying){
+ const button=document.getElementById("musicButton");
+ if(playing){
   clearInterval(musicTimer);
-  musicPlaying=false;
+  playing=false;
+  button.textContent="♫ Play our music";
   return;
  }
-
- audioCtx=audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+ audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
  audioCtx.resume();
-
  const melody=[
   261.63,329.63,392,329.63,
   293.66,349.23,440,349.23,
   261.63,329.63,392,523.25,
   440,392,329.63,261.63
  ];
-
- let note=0;
-
  function playNote(){
-  const freq=melody[note%melody.length];
   const now=audioCtx.currentTime;
-
   const osc=audioCtx.createOscillator();
   const gain=audioCtx.createGain();
-
   osc.type="sine";
-  osc.frequency.value=freq;
-
+  osc.frequency.value=melody[note%melody.length];
   gain.gain.setValueAtTime(0,now);
-  gain.gain.linearRampToValueAtTime(0.045,now+0.15);
-  gain.gain.exponentialRampToValueAtTime(0.001,now+1.4);
-
+  gain.gain.linearRampToValueAtTime(.045,now+.15);
+  gain.gain.exponentialRampToValueAtTime(.001,now+1.4);
   osc.connect(gain);
   gain.connect(audioCtx.destination);
-
   osc.start(now);
   osc.stop(now+1.5);
-
   note++;
  }
-
  playNote();
  musicTimer=setInterval(playNote,650);
- musicPlaying=true;
+ playing=true;
+ button.textContent="♫ Stop music";
 }
+</script>
+</body>
+</html>
