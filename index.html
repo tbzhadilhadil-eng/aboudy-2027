@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Aboudy ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(circle at top,#471323,#100910 65%);
+ color:white;font-family:Georgia,serif;
+ text-align:center;display:grid;place-items:center;
+ padding:25px;overflow-x:hidden
+}
+main{max-width:480px;width:100%}
+.small{color:#e6a1b6;letter-spacing:4px;font-size:12px}
+h1{font-size:39px;color:#ffb5c9}
+p{line-height:1.9;color:#f5dce4}
+button{
+ background:#a72c52;color:white;border:0;
+ border-radius:30px;padding:14px 27px;
+ font-size:16px;margin:12px;cursor:pointer
+}
+#letter{
+ display:none;background:#fff0f4;color:#542033;
+ padding:25px;border-radius:15px;margin-top:20px;
+ line-height:2;box-shadow:0 0 35px #e85a8780
+}
+#letter p{color:#542033}
+.heart{position:fixed;animation:fall 5s linear infinite;top:-30px}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#timer{font-size:22px;color:#ffb5c9;margin:20px}
+</style>
+</head>
+<body>
+<main>
+ <div class="small">A SPECIAL MOMENT • 2027</div>
+ <h1>Hey, Aboudy ❤️</h1>
+ <p>Someone has prepared a little surprise for you...</p>
+ <div id="timer"></div>
+ <button onclick="openGift()">Open your gift 💌</button>
+
+ <section id="letter">
+  <h2>To Aboudy ❤️</h2>
+  <p>
+   Before this year begins, I just wanted to tell you
+   that you are someone I will always wish beautiful
+   things for.
+   <br><br>
+   May 2027 bring you happiness, success, peace,
+   and everything your heart wishes for.
+   <br><br>
+   I hope this new year gives us beautiful memories
+   and countless reasons to smile.
+   <br><br>
+   Thank you for being a special part of my story.
+   <br><br>
+   Happy New Year, Aboudy! ❤️
+  </p>
+  <h2>With love ✨</h2>
+ </section>
+ <button onclick="music()">♫ Play music</button>
+ <p class="small">Made with love • 2027</p>
+</main>
+<script>
+function openGift(){
+ document.getElementById('letter').style.display='block';
+ for(let i=0;i<35;i++){
+  let h=document.createElement('div');
+  h.className='heart';h.innerHTML='❤️';
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDelay=Math.random()*3+'s';
+  document.body.appendChild(h);
+ }
+}
+function countdown(){
+ let end=new Date('2027-01-01T00:00:00+01:00');
+ let diff=end-new Date();
+ if(diff<=0){
+  document.getElementById('timer').innerText='Happy New Year 2027! 🎆';
+  return;
+ }
+ let d=Math.floor(diff/86400000);
+ let hrs=Math.floor(diff/3600000)%24;
+ let mins=Math.floor(diff/60000)%60;
+ let secs=Math.floor(diff/1000)%60;
+ document.getElementById('timer').innerText=
+ d+'d '+hrs+'h '+mins+'m '+secs+'s';
+}
+setInterval(countdown,1000);countdown();
+
+let audioCtx;
+function music(){
+ audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ [261.63,329.63,392,329.63].forEach((f,i)=>{
+  let o=audioCtx.createOscillator();
+  let g=audioCtx.createGain();
+  o.frequency.value=f;
+  o.type='sine';g.gain.value=.035;
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start(audioCtx.currentTime+i*.5);
+  g.gain.setTargetAtTime(0,audioCtx.currentTime+i*.5+.35,.2);
+  o.stop(audioCtx.currentTime+i*.5+1);
+ });
+}
+</script>
+</body>
+</html>
